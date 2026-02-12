@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pannello Amministratore - Prenotazione Scrivanie</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔐 Pannello Amministratore</h1>
+            <p class="subtitle">Gestione utenti e scrivanie</p>
+            <div class="user-info">
+                <span id="userNameDisplay"></span>
+                <button id="logoutBtn" class="btn btn-secondary">Logout</button>
+            </div>
+        </header>
+
+        <main>
+            <!-- Gestione Utenti Pending -->
+            <section class="admin-section">
+                <h2>Utenti in Attesa di Approvazione</h2>
+                <div id="pendingUsersList" class="pending-users-list"></div>
+            </section>
+
+            <!-- Gestione Scrivanie -->
+            <section class="admin-section">
+                <div class="section-header">
+                    <h2>Gestione Scrivanie</h2>
+                    <button id="createDeskBtn" class="btn btn-primary">+ Nuova Scrivania</button>
+                </div>
+                <div id="desksList" class="desks-list"></div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal per creare scrivania -->
+    <div id="deskModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Nuova Scrivania</h2>
+            <form id="deskForm">
+                <div class="form-group">
+                    <label for="deskName">Nome Scrivania:</label>
+                    <input type="text" id="deskName" required placeholder="Es: Scrivania 1">
+                </div>
+                <div class="form-group">
+                    <label for="deskLocation">Posizione:</label>
+                    <input type="text" id="deskLocation" placeholder="Es: Piano 1 - Area A">
+                </div>
+                <button type="submit" class="btn btn-success">Crea Scrivania</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal per messaggi -->
+    <div id="messageModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <p id="modalMessage"></p>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>

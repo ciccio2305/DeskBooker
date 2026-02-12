@@ -1,0 +1,158 @@
+{
+	"info": {
+		"_postman_id": "desk-booking-api-collection",
+		"name": "Desk Booking API",
+		"description": "Collection per l'API di prenotazione scrivanie. Backend Flask su http://localhost:5000",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:5000"
+		},
+		{
+			"key": "booking_id",
+			"value": "1"
+		}
+	],
+	"item": [
+		{
+			"name": "Desks",
+			"item": [
+				{
+					"name": "Get all desks",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/desks",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "desks"]
+						},
+						"description": "Restituisce tutte le scrivanie attive."
+					}
+				},
+				{
+					"name": "Create desk",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Scrivania 1\",\n  \"location\": \"Piano 1 - Area A\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/desks",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "desks"]
+						},
+						"description": "Crea una nuova scrivania. name obbligatorio, location opzionale."
+					}
+				}
+			]
+		},
+		{
+			"name": "Bookings",
+			"item": [
+				{
+					"name": "Get all bookings",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/bookings",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "bookings"]
+						},
+						"description": "Restituisce tutte le prenotazioni."
+					}
+				},
+				{
+					"name": "Get bookings by date",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/bookings?date=2026-02-15",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "bookings"],
+							"query": [
+								{
+									"key": "date",
+									"value": "2026-02-15",
+									"description": "YYYY-MM-DD"
+								}
+							]
+						},
+						"description": "Restituisce le prenotazioni per la data indicata."
+					}
+				},
+				{
+					"name": "Create booking",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"desk_id\": 1,\n  \"user_name\": \"Mario Rossi\",\n  \"booking_date\": \"2026-02-15\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/bookings",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "bookings"]
+						},
+						"description": "Crea una prenotazione. desk_id, user_name e booking_date (YYYY-MM-DD) obbligatori."
+					}
+				},
+				{
+					"name": "Delete booking",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/bookings/{{booking_id}}",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "bookings", "{{booking_id}}"]
+						},
+						"description": "Elimina la prenotazione con l'id indicato."
+					}
+				}
+			]
+		},
+		{
+			"name": "Availability",
+			"item": [
+				{
+					"name": "Check availability",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/availability?date=2026-02-15",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "availability"],
+							"query": [
+								{
+									"key": "date",
+									"value": "2026-02-15",
+									"description": "YYYY-MM-DD"
+								}
+							]
+						},
+						"description": "Restituisce per ogni scrivania se è disponibile o prenotata nella data indicata (is_available, booked_by)."
+					}
+				}
+			]
+		}
+	]
+}

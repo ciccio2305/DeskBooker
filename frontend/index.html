@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prenotazione Scrivanie - Ufficio</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏢 Prenotazione Scrivanie</h1>
+            <p class="subtitle">Prenota la tua scrivania per il giorno desiderato</p>
+            <div class="user-info">
+                <span id="userNameDisplay"></span>
+                <button id="logoutBtn" class="btn btn-secondary">Logout</button>
+            </div>
+        </header>
+
+        <main>
+            <!-- Date Selector -->
+            <section class="date-selector">
+                <label for="datePicker">Seleziona una data:</label>
+                <input type="date" id="datePicker" required>
+                <button id="checkAvailabilityBtn" class="btn btn-primary">Verifica Disponibilità</button>
+            </section>
+
+            <!-- Availability Section -->
+            <section id="availabilitySection" class="availability-section" style="display: none;">
+                <h2>Disponibilità Scrivanie</h2>
+                <div id="desksGrid" class="desks-grid"></div>
+            </section>
+
+            <!-- Booking Form -->
+            <section class="booking-form-section">
+                <h2>Nuova Prenotazione</h2>
+                <form id="bookingForm" class="booking-form">
+                    <div class="form-group">
+                        <label for="bookingDate">Data prenotazione:</label>
+                        <input type="date" id="bookingDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="deskSelect">Scrivania:</label>
+                        <select id="deskSelect" required>
+                            <option value="">Seleziona una scrivania</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-success">Prenota</button>
+                </form>
+            </section>
+
+            <!-- My Bookings Section -->
+            <section class="my-bookings-section">
+                <h2>Le Mie Prenotazioni</h2>
+                <div class="filter-controls">
+                    <input type="text" id="userFilter" placeholder="Filtra per nome utente">
+                    <button id="loadBookingsBtn" class="btn btn-secondary">Carica Prenotazioni</button>
+                </div>
+                <div id="bookingsList" class="bookings-list"></div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal for messages -->
+    <div id="messageModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <p id="modalMessage"></p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

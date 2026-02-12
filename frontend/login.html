@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Prenotazione Scrivanie</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    <div class="login_page">
+        <div class="errorBanner"></div>
+        <div class="login_container">
+            <span id="loader"></span>
+            
+            <div id="title">Login</div>
+            
+            <div id="form">
+                <div class="placeholder">
+                    <div id="namePlaceholder">Username</div>
+                </div>
+                <input type="text" id="username" name="username" required />
+                <div class="errorPlaceholder" id="errorUsername"></div>
+
+                <div class="placeholder">
+                    <div id="passPlaceholder">Password</div>
+                </div>
+                <input type="password" id="password" name="password" required />
+                <div class="errorPlaceholder" id="errorPass"></div>
+
+                <div id="submit" onclick="sendLogin()">Submit</div>
+            </div>
+            
+            <div>
+                Non hai un account?
+                <div id="register" onclick="gotoRegister()">Registrati</div>
+            </div>
+        </div>
+        <div id="homepage" onclick="gotoHomepage()">Homepage</div>
+    </div>
+
+    <script src="login.js"></script>
+</body>
+</html>
